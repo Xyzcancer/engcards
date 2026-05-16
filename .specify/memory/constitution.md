@@ -1,50 +1,73 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: 0.0.0 → 1.0.0
+Modified principles: none (initial ratification)
+Added sections:
+  - Core Principles (2 principles)
+  - Governance
+Removed sections:
+  - Placeholder sections SECTION_2_NAME and SECTION_3_NAME (not used; project is a short-lived test assignment)
+  - Placeholder principles 3-5 (not used; project keeps only 2 explicit principles)
+Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md — no Constitution Check section to align; nothing to change
+  - ✅ .specify/templates/spec-template.md — no constitution-derived mandatory sections to change
+  - ✅ .specify/templates/tasks-template.md — no principle-driven task categories to add/remove
+  - ✅ .claude/skills/speckit-*/SKILL.md — generic; no agent-name fixes needed
+  - ✅ README.md — not yet created; principle I will guide its content when written
+Follow-up TODOs: none
+-->
+
+# Language Cards Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Architecture Decisions Live In README
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Any non-trivial architectural choice (state-management library, directory layout,
+data-flow shape, package choice with non-obvious tradeoffs) MUST be explained
+in `README.md` — what was chosen, what alternative was rejected, and why.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Rationale: this project is graded partly on the *reasoning*, not just the
+running app. Reviewers explicitly ask for the "why" in the README. Burying
+intent in code comments or commit messages forces reviewers to dig; the README
+is the one place they will read. Comments in code SHOULD NOT duplicate this —
+they explain local nuance, not architecture.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Scope of "non-trivial": anything a reasonable Flutter developer might do
+differently and that affects more than one file. Rendering a single widget
+does not require a README entry; choosing Riverpod over Bloc does.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. UX Details In Unspecified Areas Are Mandatory
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Wherever the assignment is silent — empty states, transitions, button affordances,
+loading/disabled states, motion feedback, micro-copy — a deliberate, sensible
+default MUST be chosen and implemented. "Not specified" is NOT an excuse to
+ship a blank screen or a jarring transition.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Rationale: the assignment explicitly rewards "meaningful UX where the spec is
+silent." Treating gaps as optional produces a thin demo that loses ground vs.
+candidates who treat the gaps as the differentiator. The Loom video must be
+able to show coherent behavior on every path the reviewer might explore.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Operationally: if a user can reach a state (cards exhausted, first-launch,
+mid-swipe interrupted, returning from progress screen), that state has a
+designed appearance and behavior — never an accidental one.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs the Language Cards test assignment. It supersedes
+ad-hoc decisions during implementation. Amendments require updating this file
+and bumping the version per the rules below; the amendment must be reflected
+in the Sync Impact Report at the top.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning policy (semantic):
+- MAJOR — a principle is removed or its meaning is reversed.
+- MINOR — a new principle or materially expanded guidance is added.
+- PATCH — wording, clarifications, typo fixes; no semantic change.
+
+Compliance review: before the final commit and before recording the Loom
+video, verify that (a) the README explains every architectural choice that
+was made, and (b) every reachable user state has intentional UX.
+
+**Version**: 1.0.0 | **Ratified**: 2026-05-15 | **Last Amended**: 2026-05-15
